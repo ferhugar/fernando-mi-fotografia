@@ -1,0 +1,8 @@
+FERNANDO HUGUET – MI FOTOGRAFÍA
+
+Esta es la primera versión de la web-app.
+Para probarla, publica el contenido de esta carpeta en un hosting estático HTTPS (por ejemplo GitHub Pages).
+Después abre la URL en Chrome Android y usa el menú ⋮ > Añadir a pantalla de inicio / Instalar aplicación.
+
+Las fotografías se guardan en IndexedDB del navegador y dispositivo. No hay sincronización automática entre dispositivos.
+Usa «Exportar copia de seguridad» para guardar fotos y datos en un JSON. Guarda ese archivo en un lugar seguro.

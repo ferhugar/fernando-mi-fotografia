@@ -1,0 +1,9 @@
+{
+  "name": "Fernando Huguet – Mi Fotografía",
+  "short_name": "Mi Fotografía",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111318",
+  "theme_color": "#111318",
+  "icons": []
+}
