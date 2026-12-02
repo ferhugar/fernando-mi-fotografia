@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><title>Fernando Huguet – Mi Fotografía</title>
+<style>
+:root{--bg:#101114;--panel:#191b20;--panel2:#22252c;--line:#30343d;--txt:#f4f4f2;--muted:#a6a9b0;--gold:#d8b778}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:30px 5vw 24px;background:linear-gradient(120deg,#17191e,#29251e);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-size:clamp(28px,5vw,46px);margin:7px 0 3px;letter-spacing:-.04em}header p{color:var(--muted);margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 5vw;background:#141519;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:999px;padding:10px 15px;cursor:pointer;font:inherit}
+nav button.active,.btn.primary{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
+main{max-width:1250px;margin:auto;padding:28px 5vw 60px}.section{display:none}.section.active{display:block}
+h2{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 22px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+input,select,textarea{background:#111318;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px;font:inherit;min-width:0}
+input[type=file]{max-width:100%}.toolbar input[type=search]{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.photo{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.photo img{width:100%;height:190px;object-fit:cover;display:block;background:#24262c}
+.photo .info{padding:13px}.photo h3{margin:0 0 4px;font-size:16px}.photo p{margin:0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:7px;margin-top:12px}.actions button{font-size:12px;padding:7px 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.kit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.kit h3{margin:0 0 5px}.kit p{margin:0;color:var(--muted);font-size:13px}
+.note{padding:14px 16px;border:1px solid #6c5a37;background:#282318;color:#e8d8b5;border-radius:12px;margin:20px 0}
+.empty{border:1px dashed var(--line);padding:35px;text-align:center;border-radius:15px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}.modal.open{display:flex}
+.dialog{width:min(600px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;color:var(--muted)}
+.dialog h2{margin-bottom:15px}.dialog .actions{justify-content:flex-end}
+footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:25px}
+@media(max-width:600px){main{padding:22px 4vw 45px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.photo img{height:170px}nav{padding:10px 4vw}}
+</style></head>
+<body>
+<header><div class="eyebrow">Portfolio fotográfico</div><h1>Fernando Huguet</h1><p>Mi fotografía · Xiaomi 17 Ultra</p></header>
+<nav>
+<button class="active" data-tab="gallery">Galería</button><button data-tab="kit">Mi equipo</button><button data-tab="about">Cómo funciona</button>
+</nav>
+<main>
+<section id="gallery" class="section active">
+<h2>Mi galería</h2><p class="sub">Organiza tus fotografías según el filtro utilizado.</p>
+<div class="toolbar"><button class="btn primary" id="addBtn">＋ Añadir fotos de mi galería</button><input id="search" type="search" placeholder="Buscar fotografías…"><select id="filter"><option value="Todas">Todos los álbumes</option></select><input id="fileInput" type="file" accept="image/*" multiple hidden></div>
+<div class="note">Selecciona las imágenes desde la galería de tu móvil. Las fotografías y sus datos se guardan en este navegador y dispositivo.</div>
+<div id="photos" class="grid"></div>
+</section>
+<section id="kit" class="section"><h2>Mi equipo fotográfico</h2><p class="sub">Equipo y filtros registrados para tu Xiaomi 17 Ultra.</p><div class="cards" id="kitCards"></div></section>
+<section id="about" class="section"><h2>Tu archivo fotográfico</h2><p class="sub">Una web sencilla para conservar y clasificar tus fotografías.</p><div class="kit"><h3>Cómo añadir una fotografía</h3><p>Entra en Galería, pulsa “Añadir fotos de mi galería”, selecciona una o varias imágenes y completa el filtro y los datos de cada una.</p></div><div class="kit" style="margin-top:12px"><h3>Copia de seguridad</h3><p>Exporta el catálogo para guardar una copia de los datos. Las imágenes permanecen en el almacenamiento local de este navegador; no se suben automáticamente a internet ni se sincronizan entre dispositivos.</p><div class="actions"><button class="btn primary" id="exportBtn">Exportar catálogo</button><button class="btn" id="importBtn">Importar catálogo</button><input id="importFile" type="file" accept="application/json" hidden></div></div></section>
+</main><footer>© Fernando Huguet · Mi Fotografía</footer>
+<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Datos de la fotografía</h2><div class="formgrid">
+<div class="field full"><label>Título</label><input id="title" placeholder="Ej. Atardecer en Madrid"></div>
+<div class="field"><label>Filtro utilizado</label><select id="usedFilter"></select></div><div class="field"><label>Fecha</label><input id="date" type="date"></div>
+<div class="field"><label>ISO</label><input id="iso" placeholder="Ej. 100"></div><div class="field"><label>Velocidad</label><input id="shutter" placeholder="Ej. 1/250 s"></div>
+<div class="field"><label>Zoom</label><input id="zoom" placeholder="Ej. 3.2x"></div><div class="field"><label>Apertura (si disponible)</label><input id="aperture" placeholder="Ej. f/1.8"></div>
+<div class="field full"><label>Notas</label><textarea id="notes" rows="3" placeholder="Lugar, condiciones, ideas…"></textarea></div></div>
+<div class="actions"><button class="btn" id="cancel">Cancelar</button><button class="btn primary" id="save">Guardar</button></div></div></div>
+<script>
+const FILTERS=['Sin filtro','ND2-32 variable + CPL','CPL','ND64','ND1000','Black Mist 1/8','Black Mist 1/4','Shimmer Diffusion 1','Star Variable 4-8','Natural Night'];
+const EQUIPMENT=[['Móvil','Xiaomi 17 Ultra'],['Kit','Kit fotográfico Xiaomi'],['Adaptador','Fotorgear 17 mm'],['Filtro','K&F ND2-32 variable + CPL'],['Filtro','K&F CPL independiente'],['Filtro','K&F ND64'],['Filtro','K&F ND1000'],['Filtro','K&F Black Mist 1/8'],['Filtro','K&F Black Mist 1/4'],['Filtro','K&F Shimmer Diffusion 1'],['Filtro','K&F Star Variable 4-8'],['Filtro','K&F Natural Night']];
+let db, pending=[], editing=null, records=[];
+const req=indexedDB.open('FernandoFotografiaDB',1);
+req.onupgradeneeded=e=>{db=e.target.result;db.createObjectStore('photos',{keyPath:'id',autoIncrement:true})};
+req.onsuccess=e=>{db=e.target.result;load()};
+function load(){const t=db.transaction('photos','readonly').objectStore('photos').getAll();t.onsuccess=()=>{records=t.result;render()}}
+function saveRecord(rec){const t=db.transaction('photos','readwrite').objectStore('photos');if(rec.id)t.put(rec);else t.add(rec);t.transaction.oncomplete=load}
+function deleteRecord(id){if(confirm('¿Eliminar esta fotografía del catálogo?')){db.transaction('photos','readwrite').objectStore('photos').delete(id).onsuccess=load}}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const select=document.getElementById('filter'), used=document.getElementById('usedFilter');
+FILTERS.forEach(f=>{select.add(new Option(f,f));used.add(new Option(f,f))});
+document.getElementById('kitCards').innerHTML=EQUIPMENT.map(x=>`<div class="kit"><div class="eyebrow">${x[0]}</div><h3>${x[1]}</h3></div>`).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')});
+function render(){const q=document.getElementById('search').value.toLowerCase(),f=select.value;let arr=records.filter(x=>(f==='Todas'||x.filter===f)&&(`${x.title} ${x.notes} ${x.filter}`).toLowerCase().includes(q));document.getElementById('photos').innerHTML=arr.length?arr.map(x=>`<article class="photo"><img src="${x.image}" alt="${escapeHtml(x.title)}"><div class="info"><h3>${escapeHtml(x.title||'Sin título')}</h3><p>${escapeHtml(x.filter)} · ${escapeHtml(x.date||'')}</p><p>${escapeHtml(x.notes||'')}</p><div class="actions"><button class="btn" onclick="editRecord(${x.id})">Editar</button><button class="btn" onclick="deleteRecord(${x.id})">Eliminar</button></div></div></article>`).join(''):'<div class="empty">Todavía no hay fotografías en este álbum.<br>Añade imágenes desde la galería de tu móvil.</div>'}
+select.onchange=render;document.getElementById('search').oninput=render;
+document.getElementById('addBtn').onclick=()=>document.getElementById('fileInput').click();
+document.getElementById('fileInput').onchange=e=>{pending=[...e.target.files];if(pending.length)openModal();e.target.value=''};
+function openModal(rec=null){editing=rec;document.getElementById('modalTitle').textContent=rec?'Editar fotografía':'Datos de la fotografía';['title','iso','shutter','zoom','aperture','notes'].forEach(k=>document.getElementById(k).value=rec?.[k]||'');used.value=rec?.filter||'Sin filtro';document.getElementById('date').value=rec?.date||new Date().toISOString().slice(0,10);document.getElementById('modal').classList.add('open')}
+window.editRecord=id=>openModal(records.find(x=>x.id===id));window.deleteRecord=deleteRecord;
+document.getElementById('cancel').onclick=()=>{pending=[];editing=null;document.getElementById('modal').classList.remove('open')};
+document.getElementById('save').onclick=async()=>{const fields={title:document.getElementById('title').value,filter:used.value,date:document.getElementById('date').value,iso:document.getElementById('iso').value,shutter:document.getElementById('shutter').value,zoom:document.getElementById('zoom').value,aperture:document.getElementById('aperture').value,notes:document.getElementById('notes').value};if(editing){saveRecord({...editing,...fields})}else{for(const file of pending){const image=await resizeImage(file);saveRecord({...fields,image})}}pending=[];editing=null;document.getElementById('modal').classList.remove('open')};
+function resizeImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1800/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.84))};im.onerror=reject;im.src=reader.result};reader.onerror=reject;reader.readAsDataURL(file)})}
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(records)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mi-catalogo-fotografico.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{JSON.parse(r.result).forEach(x=>{delete x.id;saveRecord(x)});alert('Catálogo importado.')}catch{alert('El archivo no es válido.')}};r.readAsText(file);e.target.value=''};
+</script></body></html>
