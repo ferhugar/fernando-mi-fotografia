@@ -1044,8 +1044,9 @@ const statsDialog=document.createElement('dialog');statsDialog.style.cssText='wi
     if(!securityChecking)secStatus.textContent=remoteMessage||(!token||Date.now()>=driveExpiry?'Conecta Google Drive para comprobar la copia.':'Conectado. Pulsa Comprobar copia de Drive.');
     checkDrive.disabled=securityChecking||busy||drivePending||!driveDbReady;
   }
-  const oldBackupRequest=$('backup').onclick;
-  $('backup').onclick=function(e){try{oldBackupRequest.call(this,e);secMeta.backup={at:Date.now(),count:all.length};saveSecMeta();refreshSecurity()}catch(err){alert('No se pudo solicitar la copia: '+err.message)}};
+  const backupControl=security.body.querySelector('#backup');
+  const oldBackupRequest=backupControl?.onclick;
+  if(backupControl&&oldBackupRequest)backupControl.onclick=function(e){try{oldBackupRequest.call(this,e);secMeta.backup={at:Date.now(),count:all.length};saveSecMeta();refreshSecurity()}catch(err){alert('No se pudo solicitar la copia: '+err.message)}};
   const originalSync=sync;
   sync=async function(manual=false){
     const before=lastSync;
@@ -1072,7 +1073,8 @@ const statsDialog=document.createElement('dialog');statsDialog.style.cssText='wi
     }catch(e){remoteCheck=null;remoteMessage='No se pudo comprobar: '+e.message+'. No se ha cambiado ninguna fotografía.'}
     finally{securityChecking=false;busy=false;controls.forEach((n,i)=>n.disabled=prior[i]);refreshSecurity()}
   }
-  if(window.MutationObserver)new MutationObserver(()=>refreshSecurity()).observe($('driveStatus'),{childList:true,characterData:true,subtree:true});
+  const driveStatusControl=security.body.querySelector('#driveStatus');
+  if(window.MutationObserver&&driveStatusControl)new MutationObserver(()=>refreshSecurity()).observe(driveStatusControl,{childList:true,characterData:true,subtree:true});
   security.d.addEventListener('toggle',()=>{if(security.d.open)refreshSecurity()});
   center.body.append(proActions(action('Mi Kit',()=>open(kitModule,'settings')),action('Exposición',()=>open(exhibition,'studio')),action('Mi Año Fotográfico',()=>open(annual,'stats')),action('Configuraciones Pro',()=>open(presets,'settings'))));
   function refreshProTools(){
