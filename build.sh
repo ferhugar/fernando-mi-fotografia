@@ -19,6 +19,6 @@ KEYSTORE="${ANDROID_TEST_KEYSTORE:-$PWD/build/test-keystore.jks}"
 if [ ! -f "$KEYSTORE" ]; then
   keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Mi Fotografia Premium Android" -storetype JKS
 fi
-"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android --ks-key-alias test --out build/Mi-Fotografia-Premium-Android-1.0.apk build/aligned.apk
-"$BT/apksigner" verify --verbose build/Mi-Fotografia-Premium-Android-1.0.apk
-"$BT/aapt2" dump badging build/Mi-Fotografia-Premium-Android-1.0.apk
+"$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android --ks-key-alias test --out build/Mi-Fotografia-Premium-Android-1.1.apk build/aligned.apk
+"$BT/apksigner" verify --verbose build/Mi-Fotografia-Premium-Android-1.1.apk
+"$BT/aapt2" dump badging build/Mi-Fotografia-Premium-Android-1.1.apk

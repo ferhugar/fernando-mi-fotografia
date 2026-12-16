@@ -129,6 +129,7 @@ public final class MainActivity extends Activity {
     }
     public final class Bridge {
         @JavascriptInterface public void openCamera(boolean system){runOnUiThread(()->MainActivity.this.openCamera(system));}
+        @JavascriptInterface public void openPro(String preset){if(preset==null||preset.length()>10000)return;runOnUiThread(()->{Intent i=new Intent(MainActivity.this,ProCameraActivity.class);i.putExtra("preset",preset);startActivity(i);});}
         @JavascriptInterface public void copySettings(String text){
             if(text==null||text.length()>20000)return;
             runOnUiThread(()->{ClipboardManager c=(ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE);c.setPrimaryClip(ClipData.newPlainText("Ajustes fotográficos",text));toast("Ajustes copiados. Introdúcelos en Leica Pro.");});

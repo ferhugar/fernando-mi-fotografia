@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-  package="com.ferhugar.mifotografia.premium" android:versionCode="1" android:versionName="1.0">
+  package="com.ferhugar.mifotografia.premium" android:versionCode="2" android:versionName="1.1">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
   <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
   <queries><package android:name="com.android.camera"/><intent><action android:name="android.media.action.STILL_IMAGE_CAMERA"/></intent></queries>
   <application android:label="Mi Fotografía Premium" android:icon="@drawable/app_icon"
     android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar">
+    <activity android:name=".ProCameraActivity" android:exported="false" android:screenOrientation="portrait"/>
     <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
