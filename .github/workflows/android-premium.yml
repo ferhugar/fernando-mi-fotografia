@@ -1,0 +1,32 @@
+name: Compilar Mi Fotografía Premium Android 1.0
+on:
+  push:
+    branches: [android-premium]
+    paths-ignore:
+      - 'downloads/**'
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar Android SDK
+        run: |
+          if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Verificar lector de copias
+        run: node tests/backup-reader.test.js
+      - name: Compilar y verificar APK
+        run: bash build.sh
+      - name: Preparar herramientas para firma local privada
+        run: cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" build/apksigner.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mi-Fotografia-Premium-Android-1.0
+          path: |
+            build/aligned.apk
+            build/apksigner.jar
+            build/Mi-Fotografia-Premium-Android-1.0.apk
+          if-no-files-found: error
