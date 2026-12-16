@@ -1,0 +1,20 @@
+name: Compilar Mi Fotografía Cámara Test
+on:
+  push:
+    branches: [android-camera-test]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar SDK Android
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Compilar y verificar APK
+        run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mi-Fotografia-Camara-Test
+          path: build/Mi-Fotografia-Camara-Test.apk
+          if-no-files-found: error
