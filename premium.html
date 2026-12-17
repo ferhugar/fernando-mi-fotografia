@@ -700,7 +700,7 @@ body.fhDashboardEdition .fh41ChecklistRow button{flex:none;padding:7px 9px;min-h
 body.fhDashboardEdition .fh41Checked{border-color:var(--fhAccent);box-shadow:inset 3px 0 var(--fhAccent)}
 body.fhDashboardEdition .fh41Checked label span{color:var(--fhAccentLight)}
 @media(max-width:440px){body.fhDashboardEdition .fh41EliteGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><header id="fhHero"><svg viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="#d8aa70"><circle cx="250" cy="250" r="220" stroke-width="2"/><circle cx="250" cy="250" r="190" stroke-width="14" opacity=".25"/><circle cx="250" cy="250" r="145" stroke-width="2"/><circle cx="250" cy="250" r="85" stroke-width="2"/><path d="M250 105L335 250 250 395 165 250Z M105 250L250 165 395 250 250 335Z" stroke-width="2"/></g></svg><div class="fhBrand" aria-label="Fernando Huguet Photography"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M22 84Q14 84 14 75V34Q14 25 24 25H37Q44 15 50 15H70Q77 15 83 25H96Q106 25 106 35V49"/><circle cx="60" cy="54" r="23"/></g><text x="60" y="60" font-family="Georgia,serif" font-size="18" fill="currentColor" text-anchor="middle">FH</text></svg><span>FERNANDO HUGUET<small>PHOTOGRAPHY</small></span></div><small>PREMIUM EDITION · <span id="fhVersionNumber">4.6.2</span></small><h1>Mi Fotografía</h1><p class="author">Por Fernando Huguet</p><p class="intro">Una mirada a través de la luz, el color y los filtros.</p><p>Xiaomi 17 Ultra · Leica · K&amp;F Concept · 67 mm</p><div id="fhHeroCount" aria-live="polite">0 fotografías · 0 álbumes</div><a href="#coleccion">Explorar mi galería ↓</a><div class="tools"><button id="coverAdd">Cambiar foto de portada</button><button id="coverRemove">Quitar foto</button><input hidden type="file" id="coverFile" accept="image/*"></div></header><main id="coleccion"><h2>Mi colección de fotografías</h2><p class="premium-note">Google Drive utiliza una copia independiente de Premium. Usa Fusionar y sincronizar para conservar las fotografías de todos tus dispositivos.</p><div class="tools"><select id="category"></select><button id="add">+ Añadir fotografías</button><button id="backup">Guardar copia</button><button id="stats">Estadísticas</button><button id="compare">Comparar fotos</button><button id="simulate">Simular filtros</button><button id="slides">Presentación</button><button id="photoPlaces">Lugares</button><button id="exportFolders">Exportar portafolio</button><button id="restore">Importar copia</button><input hidden type="file" id="photos" multiple accept="image/*"><button id="addOriginal" type="button">Importar archivo original</button><input hidden type="file" id="originalFiles" multiple><input hidden type="file" id="json" accept=".json"></div><details class="search"><summary>Buscar fotografías</summary><div class="searchgrid"><label>Buscar texto<input id="q" placeholder="Madrid, Navidad..."></label><label>Año<select id="year"><option value="">Todos</option></select></label><label>Mes<select id="month"><option value="">Todos</option></select></label><label>Desde<input id="from" type="date"></label><label>Hasta<input id="to" type="date"></label><label>Lugar<input id="place" placeholder="Retiro"></label><label>Favoritas<select id="favoriteSearch"><option value="">Todas</option><option value="yes">Solo favoritas</option></select></label><label>Categoría temática<select id="themeSearch"><option value="">Todas</option><option value="Naturaleza">Naturaleza</option><option value="Retrato">Retrato</option><option value="Foto urbana">Foto urbana</option><option value="Moto">Moto</option><option value="MTB">MTB</option><option value="Astrofotografía">Astrofotografía</option><option value="Nocturna">Nocturna</option><option value="Deportes">Deportes</option><option value="Viajes">Viajes</option><option value="IA">IA</option><option value="Momentos">Momentos</option></select></label><label>Evento<input id="event" placeholder="Navidad"></label><label>Color de fotografía<select id="colorSearch"><option value="">Todas</option><option value="bw">Blanco y negro</option><option value="color">En color</option></select></label></div><button id="clearSearch">Limpiar búsqueda</button></details><nav id="nav"></nav><p id="status"></p><div class="tools"><button id="premiumMosaic">▦ Mosaico</button><button id="premiumSingle">▣ Foto individual</button></div><section id="premiumGrid"></section><section id="gallery" hidden></section></main><dialog id="viewer"><div class="viewer-tools"><button id="vfit">Llenar pantalla</button><button id="vfull">Pantalla completa</button><button id="vclose">Cerrar ×</button></div><img id="large" alt="Fotografía ampliada"><div class="pager"><button id="vprev" aria-label="Fotografía anterior">← Anterior</button><span id="vcount"></span><button id="vnext" aria-label="Fotografía siguiente">Siguiente →</button></div></dialog><dialog id="editor"><h2>Ficha fotográfica</h2><img id="preview" alt="Vista previa"><p id="progress"></p><form id="editForm"><label>Título<input name="name" required></label><label>Filtro<select name="cat" id="editCat"></select></label><p>Lectura EXIF automática de JPEG originales. El filtro se asigna según la categoría seleccionada.</p><label>Apertura<input name="aperture" placeholder="f/1.67"></label><label>ISO<input name="iso" placeholder="100" inputmode="numeric"></label><label>Exposición<input name="exposure" placeholder="1/250 s o 4 s"></label><label>Distancia focal<input name="focal" placeholder="23 mm"></label><label>Balance de blancos<input name="wb" placeholder="4000 K"></label><label>Fecha<input name="date" type="date"></label><label>Hora<input name="time" type="time" step="1"></label><label>Cámara<input name="camera"></label><label>Compensación EV<input name="ev"></label><label>Ubicación (localidad)<input name="location" list="fhLocalities" placeholder="Escribe una localidad"></label><datalist id="fhLocalities"></datalist><p id="fhLocationHint" role="status"></p><label id="fhBatchLocation" hidden><input type="checkbox" id="fhReuseLocation"> Usar esta localidad en las siguientes fotos de esta importación si no tienen ubicación</label><button type="button" id="exifDiagnostic">Diagnóstico EXIF</button><pre id="exifReport" hidden style="white-space:pre-wrap;font-size:13px"></pre><label>Categoría temática<select name="theme"><option value="">Sin categoría</option><option value="Naturaleza">Naturaleza</option><option value="Retrato">Retrato</option><option value="Foto urbana">Foto urbana</option><option value="Moto">Moto</option><option value="MTB">MTB</option><option value="Astrofotografía">Astrofotografía</option><option value="Nocturna">Nocturna</option><option value="Deportes">Deportes</option><option value="Viajes">Viajes</option><option value="IA">IA</option><option value="Momentos">Momentos</option></select></label><label>Evento<input name="event" placeholder="Ej. Navidad 2026"></label><label>Color de fotografía<select name="photoColor"><option value="">Detectar automáticamente</option><option value="bw">Blanco y negro</option><option value="color">En color</option></select></label><label>Observaciones<textarea name="notes"></textarea></label><div class="tools"><button type="submit">Guardar ficha</button><button type="button" id="cancelEdit">Cancelar</button></div></form></dialog><script>
+</style><header id="fhHero"><svg viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="#d8aa70"><circle cx="250" cy="250" r="220" stroke-width="2"/><circle cx="250" cy="250" r="190" stroke-width="14" opacity=".25"/><circle cx="250" cy="250" r="145" stroke-width="2"/><circle cx="250" cy="250" r="85" stroke-width="2"/><path d="M250 105L335 250 250 395 165 250Z M105 250L250 165 395 250 250 335Z" stroke-width="2"/></g></svg><div class="fhBrand" aria-label="Fernando Huguet Photography"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M22 84Q14 84 14 75V34Q14 25 24 25H37Q44 15 50 15H70Q77 15 83 25H96Q106 25 106 35V49"/><circle cx="60" cy="54" r="23"/></g><text x="60" y="60" font-family="Georgia,serif" font-size="18" fill="currentColor" text-anchor="middle">FH</text></svg><span>FERNANDO HUGUET<small>PHOTOGRAPHY</small></span></div><small>PREMIUM EDITION · <span id="fhVersionNumber">4.7</span></small><h1>Mi Fotografía</h1><p class="author">Por Fernando Huguet</p><p class="intro">Una mirada a través de la luz, el color y los filtros.</p><p>Xiaomi 17 Ultra · Leica · K&amp;F Concept · 67 mm</p><div id="fhHeroCount" aria-live="polite">0 fotografías · 0 álbumes</div><a href="#coleccion">Explorar mi galería ↓</a><div class="tools"><button id="coverAdd">Cambiar foto de portada</button><button id="coverRemove">Quitar foto</button><input hidden type="file" id="coverFile" accept="image/*"></div></header><main id="coleccion"><h2>Mi colección de fotografías</h2><p class="premium-note">Google Drive utiliza una copia independiente de Premium. Usa Fusionar y sincronizar para conservar las fotografías de todos tus dispositivos.</p><div class="tools"><select id="category"></select><button id="add">+ Añadir fotografías</button><button id="backup">Guardar copia</button><button id="stats">Estadísticas</button><button id="compare">Comparar fotos</button><button id="simulate">Simular filtros</button><button id="slides">Presentación</button><button id="photoPlaces">Lugares</button><button id="exportFolders">Exportar portafolio</button><button id="restore">Importar copia</button><input hidden type="file" id="photos" multiple accept="image/*"><button id="addOriginal" type="button">Importar archivo original</button><input hidden type="file" id="originalFiles" multiple><input hidden type="file" id="json" accept=".json"></div><details class="search"><summary>Buscar fotografías</summary><div class="searchgrid"><label>Buscar texto<input id="q" placeholder="Madrid, Navidad..."></label><label>Año<select id="year"><option value="">Todos</option></select></label><label>Mes<select id="month"><option value="">Todos</option></select></label><label>Desde<input id="from" type="date"></label><label>Hasta<input id="to" type="date"></label><label>Lugar<input id="place" placeholder="Retiro"></label><label>Favoritas<select id="favoriteSearch"><option value="">Todas</option><option value="yes">Solo favoritas</option></select></label><label>Categoría temática<select id="themeSearch"><option value="">Todas</option><option value="Naturaleza">Naturaleza</option><option value="Retrato">Retrato</option><option value="Foto urbana">Foto urbana</option><option value="Moto">Moto</option><option value="MTB">MTB</option><option value="Astrofotografía">Astrofotografía</option><option value="Nocturna">Nocturna</option><option value="Deportes">Deportes</option><option value="Viajes">Viajes</option><option value="IA">IA</option><option value="Momentos">Momentos</option></select></label><label>Evento<input id="event" placeholder="Navidad"></label><label>Color de fotografía<select id="colorSearch"><option value="">Todas</option><option value="bw">Blanco y negro</option><option value="color">En color</option></select></label></div><button id="clearSearch">Limpiar búsqueda</button></details><nav id="nav"></nav><p id="status"></p><div class="tools"><button id="premiumMosaic">▦ Mosaico</button><button id="premiumSingle">▣ Foto individual</button></div><section id="premiumGrid"></section><section id="gallery" hidden></section></main><dialog id="viewer"><div class="viewer-tools"><button id="vfit">Llenar pantalla</button><button id="vfull">Pantalla completa</button><button id="vclose">Cerrar ×</button></div><img id="large" alt="Fotografía ampliada"><div class="pager"><button id="vprev" aria-label="Fotografía anterior">← Anterior</button><span id="vcount"></span><button id="vnext" aria-label="Fotografía siguiente">Siguiente →</button></div></dialog><dialog id="editor"><h2>Ficha fotográfica</h2><img id="preview" alt="Vista previa"><p id="progress"></p><form id="editForm"><label>Título<input name="name" required></label><label>Filtro<select name="cat" id="editCat"></select></label><p>Lectura EXIF automática de JPEG originales. El filtro se asigna según la categoría seleccionada.</p><label>Apertura<input name="aperture" placeholder="f/1.67"></label><label>ISO<input name="iso" placeholder="100" inputmode="numeric"></label><label>Exposición<input name="exposure" placeholder="1/250 s o 4 s"></label><label>Distancia focal<input name="focal" placeholder="23 mm"></label><label>Balance de blancos<input name="wb" placeholder="4000 K"></label><label>Fecha<input name="date" type="date"></label><label>Hora<input name="time" type="time" step="1"></label><label>Cámara<input name="camera"></label><label>Compensación EV<input name="ev"></label><label>Ubicación (localidad)<input name="location" list="fhLocalities" placeholder="Escribe una localidad"></label><datalist id="fhLocalities"></datalist><p id="fhLocationHint" role="status"></p><label id="fhBatchLocation" hidden><input type="checkbox" id="fhReuseLocation"> Usar esta localidad en las siguientes fotos de esta importación si no tienen ubicación</label><button type="button" id="exifDiagnostic">Diagnóstico EXIF</button><pre id="exifReport" hidden style="white-space:pre-wrap;font-size:13px"></pre><label>Categoría temática<select name="theme"><option value="">Sin categoría</option><option value="Naturaleza">Naturaleza</option><option value="Retrato">Retrato</option><option value="Foto urbana">Foto urbana</option><option value="Moto">Moto</option><option value="MTB">MTB</option><option value="Astrofotografía">Astrofotografía</option><option value="Nocturna">Nocturna</option><option value="Deportes">Deportes</option><option value="Viajes">Viajes</option><option value="IA">IA</option><option value="Momentos">Momentos</option></select></label><label>Evento<input name="event" placeholder="Ej. Navidad 2026"></label><label>Color de fotografía<select name="photoColor"><option value="">Detectar automáticamente</option><option value="bw">Blanco y negro</option><option value="color">En color</option></select></label><label>Observaciones<textarea name="notes"></textarea></label><div class="tools"><button type="submit">Guardar ficha</button><button type="button" id="cancelEdit">Cancelar</button></div></form></dialog><script>
 const cats=['Sin filtro','CPL polarizador','ND2-32 variable + CPL','ND64','ND1000','Black Mist 1/8','Black Mist 1/4','Shimmer Diffusion 1','Star variable 4-8 puntas','Natural Night'];let all=[],current='Todas',db,cover='',queue=[],editing=null;const $=id=>document.getElementById(id);for(const c of cats){let o=document.createElement('option');o.textContent=c;$('category').append(o);$('editCat').append(o.cloneNode(true))}const searchIds=['favoriteSearch','q','year','month','from','to','place','event','colorSearch','themeSearch'];const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const colorCache=new WeakMap();
 function photoColor(x){
  if(x.photoColor==='bw'||x.photoColor==='color')return x.photoColor;
@@ -976,7 +976,7 @@ async function uploadMerged(p,r){
   if(!sameRemote(await locate(),out))throw Error('Drive cambió durante la subida. Comprueba las copias antes de volver a sincronizar.');
   return out;
 }
-let lastSync=null;
+let lastSync=null,studioDriveAfter47=null;
 async function sync(manual=false){
   if(!token||!db||!driveDbReady||busy||(!manual&&Date.now()<autoRetryAfter)||$('editor').open||queue.length||(!manual&&(document.hidden||document.querySelector('dialog[open]')))){if(manual)ds('Espera a que termine de cargar la galería o cierra la ficha de edición.');return}
   busy=true;mergeCheck.disabled=autoCheck.disabled=true;$('driveSync').disabled=true;$('driveDisconnect').disabled=true;$('driveConnect').disabled=true;
@@ -1018,6 +1018,7 @@ async function sync(manual=false){
     autoBlocked=null;autoRetryAfter=0;ds((manual?'Sincronizado':'Sincronización automática completada')+' · '+final.photos.length+' fotos conservadas · '+lastSync.time);
   }catch(e){if(!manual)autoRetryAfter=Date.now()+5*60000;ds(e.message+' · Datos locales no borrados.'+(!manual?' Reintento automático en 5 min o pulsa Fusionar y sincronizar.':''))}finally{busy=false;mergeCheck.disabled=autoCheck.disabled=false;$('driveSync').disabled=false;$('driveDisconnect').disabled=false;$('driveConnect').disabled=false}
 }
+async function runDrive47(manual=false){await sync(manual);if(studioDriveAfter47)await studioDriveAfter47()}
 function connectDrive(automatic=false,manualSync=false){
   if(drivePending||busy)return;
   if(!window.google?.accounts?.oauth2){ds('Google no está disponible. Pulsa Conectar cuando haya Internet.');return}
@@ -1028,8 +1029,8 @@ function connectDrive(automatic=false,manualSync=false){
       if(generation!==driveGeneration)return;
       if(r.error||!r.access_token){fail();return}
       drivePending=false;token=r.access_token;driveExpiry=Date.now()+Number(r.expires_in||3600)*1000;lastSync=null;
-      autoBlocked=null;autoRetryAfter=0;ds('Conectado a Drive');sync(manualSync);clearInterval(timer);
-      timer=setInterval(()=>{if(document.hidden||busy)return;if(token&&Date.now()<driveExpiry){if(autoEnabled()||autoMergeEnabled())sync(false)}else{token='';clearInterval(timer);ds('Sesión caducada. Pulsa Conectar.')}},60000);
+      autoBlocked=null;autoRetryAfter=0;ds('Conectado a Drive');runDrive47(manualSync);clearInterval(timer);
+      timer=setInterval(()=>{if(document.hidden||busy)return;if(token&&Date.now()<driveExpiry){if(autoEnabled()||autoMergeEnabled())runDrive47(false)}else{token='';clearInterval(timer);ds('Sesión caducada. Pulsa Conectar.')}},60000);
     }}).requestAccessToken({prompt:''});
   }catch(e){fail()}
 }
@@ -1040,7 +1041,7 @@ mergeCheck.onchange=()=>{
   if(mergeCheck.checked){autoCheck.checked=true;localStorage.setItem(driveAutoKey,'1');if(!token||Date.now()>=driveExpiry)connectDrive(false);else sync(false)}
 };
 $('driveConnect').onclick=()=>connectDrive(false);
-$('driveSync').onclick=()=>{if(!token||Date.now()>=driveExpiry){connectDrive(false,true);return}sync(true)};
+$('driveSync').onclick=()=>{if(!token||Date.now()>=driveExpiry){connectDrive(false,true);return}runDrive47(true)};
 $('driveDisconnect').onclick=()=>{if(busy)return;++driveGeneration;drivePending=false;clearInterval(timer);localStorage.removeItem(driveAutoKey);localStorage.removeItem(autoMergeKey);autoCheck.checked=mergeCheck.checked=false;autoBlocked=null;if(token)google.accounts.oauth2.revoke(token,()=>{});token='';lastSync=null;ds('Desconectado. Copia local conservada')};
 window.addEventListener('load',()=>{if(autoEnabled()&&!token)connectDrive(true)},{once:true});
 
@@ -2533,7 +2534,7 @@ const statsDialog=document.createElement('dialog');statsDialog.style.cssText='wi
   const journalActions=proActions(journalSave,journalNew);journalActions.classList.add('fhProWide');journalForm.append(journalRef,journalActions);
   const journalExport=action('Exportar diario JSON',exportJournal40),journalImportFile=el('input');journalImportFile.type='file';journalImportFile.accept='.json,application/json';journalImportFile.hidden=true;
   const journalImport=action('Importar y fusionar diario',()=>journalImportFile.click());
-  journalBody.append(journalForm,journalStatus,proActions(journalExport,journalImport),journalImportFile,proNote('El diario se guarda en este dispositivo. La sincronización de fotos de Drive no lo incluye todavía; exporta su JSON para llevarlo al PC o guardar una copia. La importación conserva las notas de ambos diarios.'),proField('Buscar notas',journalSearch,true),journalCount,journalList);
+  journalBody.append(journalForm,journalStatus,proActions(journalExport,journalImport),journalImportFile,proNote('El diario se guarda en este dispositivo. Para tenerlo también en el PC, activa Studio en Google Drive desde Ajustes. Puedes conservar una copia JSON adicional.'),proField('Buscar notas',journalSearch,true),journalCount,journalList);
   function confirmDraft40(){return !journalDirty||confirm('Hay una nota sin guardar. ¿Descartar ese borrador?')}
   function readJournal40(){const raw=localStorage.getItem(journalKey40);return raw===null?[]:journalEntries40(JSON.parse(raw))}
   function storeJournal40(entries){const checked=journalEntries40(entries);localStorage.setItem(journalKey40,JSON.stringify(checked));journalItems=checked}
@@ -2895,7 +2896,7 @@ const statsDialog=document.createElement('dialog');statsDialog.style.cssText='wi
   const checkReset=action('Desmarcar todo',()=>{if(confirm('¿Desmarcar todos los elementos preparados de esta salida? El equipo y las demás salidas se conservan.'))mutateChecklist41(x=>({...x,items:x.items.map(y=>({...y,done:false}))}))});
   const checkSavedConsult=el('div','fh44SavedConsult'),checkResults45=el('section','fhProSection fh45Results');
   checkPrep.append(el('h3','','2 · Preparar equipo'),checkPrepTitle,checkPrepMeta,checkSavedConsult,checkCount,checkProgress,checkList,proActions(checkReset,checkEdit),checkResults45);
-  checklistBody.append(proField('Salidas guardadas',checkSaved,true),checkHistory,proActions(checkNew),checkStatus,checkSetup,checkPrep,proNote('Cada salida conserva su consulta, equipo, progreso y referencias de fotos. Los vínculos y checklists son locales, incluidos en la copia integral; las fotos y el inventario no cambian. Las marcas de preparación se guardan automáticamente.'));
+  checklistBody.append(proField('Salidas guardadas',checkSaved,true),checkHistory,proActions(checkNew),checkStatus,checkSetup,checkPrep,proNote('Cada salida conserva su consulta, equipo, progreso y referencias de fotos. Los vínculos y checklists se guardan en la copia integral y, si activas Studio en Google Drive, también se sincronizan con el PC. Las fotos y el inventario no cambian. Las marcas de preparación se guardan automáticamente.'));
   checkSaved.onchange=()=>{
     if(checkDraft44||!checkSaved.value)return;
     try{const data=readOrganization41();if(!data.checklists.some(x=>x.id===checkSaved.value))throw Error('Salida no disponible.');writeOrganization41({...data,activeChecklistId:checkSaved.value});refreshChecklist41();checkStatus.textContent='Salida seleccionada.'}catch(e){checkStatus.textContent=e.message;refreshChecklist41()}
@@ -3325,6 +3326,220 @@ const statsDialog=document.createElement('dialog');statsDialog.style.cssText='wi
     finally{busy=false;integralExport42.disabled=integralImport42.disabled=false}
   };
   integral42.append(proActions(integralExport42,integralImport42),integralFile42,integralStatus42,proNote('Incluye fotos activas y portada, diario, plantillas propias, inventario añadido, Portfolio Elite, checklist, bienvenida y accesos rápidos. No incluye papelera, tema, credenciales ni configuración de Drive. Fusiona sin borrar. La copia se descarga en este dispositivo; no se sube a Internet.'));
+
+  /* 4.7 · Sincronización de salidas y diario en un archivo separado de las fotos. */
+  const studioDriveName47='mi-fotografia-studio-sync-v1.json',studioDriveAutoKey47='fhStudioDriveAuto-v1',studioDriveBaseKey47='fhStudioDriveBase-v1',studioDriveSize47=4*1024*1024;
+  const studioRefPattern47=/^fh47-(?:photo|missing)-[0-9a-f]{64}$/;
+  const studioHashCache47=new WeakMap();
+  async function studioHash47(text){
+    if(!globalThis.crypto?.subtle)throw Error('El navegador no permite verificar las referencias de las fotografías.');
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+    return [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  async function studioPhotoKey47(x){
+    const origin=photoOrigin(x),cached=studioHashCache47.get(x);if(!cached||cached.origin!==origin||cached.data!==x.data){const promise=studioHash47(origin+'\u0000'+x.data).then(hash=>'fh47-photo-'+hash);studioHashCache47.set(x,{origin,data:x.data,promise})}
+    return studioHashCache47.get(x).promise;
+  }
+  function cleanStudioRefs47(list){
+    if(!Array.isArray(list)||list.length>30600)throw Error('Referencias de Studio no compatibles.');
+    const refs=new Map();
+    for(const x of list){
+      if(!x||typeof x.key!=='string'||!studioRefPattern47.test(x.key)||refs.has(x.key)||typeof x.id!=='string'||!x.id||x.id.length>250||typeof x.origin!=='string'||x.origin.length>500||(x.key.startsWith('fh47-photo-')&&!x.origin)||(x.key.startsWith('fh47-missing-')&&x.origin))throw Error('Referencia de Studio no válida.');
+      refs.set(x.key,{key:x.key,id:x.id,origin:x.origin});
+    }
+    return refs;
+  }
+  function cleanTombstones47(rows){
+    if(!Array.isArray(rows)||rows.length>3000)throw Error('Historial de eliminaciones de Studio incompatible.');
+    const m=new Map();for(const x of rows){if(!Array.isArray(x)||x.length!==2||typeof x[0]!=='string'||!x[0]||x[0].length>120||typeof x[1]!=='string'||!/^[0-9a-f]{64}$/.test(x[1]))throw Error('Eliminación de Studio no válida.');m.set(x[0]+':'+x[1],x.slice())}return m;
+  }
+  function cleanStudioCloud47(p){
+    if(!p||p.format!=='mi-fotografia-studio-drive-v1')throw Error('La copia de Studio en Drive no es compatible.');
+    const outings=cleanOrganization41({portfolios:[],checklists:p.outings}).checklists,journal=journalEntries40(p.journal),refs=cleanStudioRefs47(p.refs),used=new Set();
+    for(const x of [...outings,...journal])for(const id of x.photoIds){if(!refs.has(id))throw Error('La copia de Studio contiene una referencia sin identificar.');used.add(id)}
+    const revision=p.revision??'',lineage=p.lineage??[];
+    if(typeof revision!=='string'||revision.length>120||!Array.isArray(lineage)||lineage.length>200||lineage.some(x=>typeof x!=='string'||!x||x.length>120))throw Error('Historial de versiones de Studio inválido.');
+    return {format:p.format,outings,journal,refs:[...refs.values()].filter(x=>used.has(x.key)).sort((a,b)=>a.key.localeCompare(b.key)),deletedOutings:[...cleanTombstones47(p.deletedOutings||[]).values()],deletedJournal:[...cleanTombstones47(p.deletedJournal||[]).values()],revision,lineage:[...new Set(lineage)]};
+  }
+  function readStudioBase47(fileId){
+    if(!fileId)return null;
+    try{
+      const x=JSON.parse(localStorage.getItem(studioDriveBaseKey47)||'null');
+      if(!x||x.fileId!==fileId||!Array.isArray(x.outings)||!Array.isArray(x.journal)||!Array.isArray(x.localIds)||x.outings.length>outingLimit44||x.journal.length>300||x.localIds.length>30600)return null;
+      const fingerprints=rows=>{const m=new Map();for(const e of rows){if(!Array.isArray(e)||e.length!==2||typeof e[0]!=='string'||!e[0]||e[0].length>120||typeof e[1]!=='string'||!/^[0-9a-f]{64}$/.test(e[1])||m.has(e[0]))throw Error('Base no válida');m.set(e[0],e[1])}return m};
+      const refs=cleanStudioRefs47(x.refs),localIds=new Map();
+      for(const row of x.localIds){if(!Array.isArray(row)||row.length!==2||typeof row[0]!=='string'||row[0].length>250||!refs.has(row[1]))throw Error('Base no válida');localIds.set(row[0],row[1])}
+      return {outings:fingerprints(x.outings),journal:fingerprints(x.journal),refs,localIds,revision:typeof x.revision==='string'?x.revision:''};
+    }catch{return null}
+  }
+  async function studioFingerprint47(x){
+    if(!x)return null;
+    const {id,updatedAt,...content}=x;
+    return studioHash47(JSON.stringify(content));
+  }
+  async function studioSignatures47(rows){return new Map(await Promise.all(rows.map(async x=>[x.id,await studioFingerprint47(x)])))}
+  /* Three-way merge: ordinary edits replace their unchanged ancestor; simultaneous edits keep both. */
+  async function mergeStudioRecords47(local,remote,base,limit,newId=proId,deleted=[],deletionBase=base){
+    const l=new Map(local.map(x=>[x.id,x])),r=new Map(remote.map(x=>[x.id,x])),ids=new Set([...l.keys(),...r.keys()]),ls=await studioSignatures47(local),rs=await studioSignatures47(remote),tombstones=cleanTombstones47(deleted);
+    // Only an explicit local removal of a previously synchronized record produces a deletion marker.
+    // A record missing from an unrelated/concurrent remote snapshot never deletes local content.
+    for(const [id,hash] of deletionBase||[])if(!l.has(id))tombstones.set(id+':'+hash,[id,hash]);
+    const entries=[],remoteRemap=new Map();let conflicts=0;
+    for(const id of [...ids]){
+      const ah=ls.get(id)||null,bh=rs.get(id)||null,a=ah&&tombstones.has(id+':'+ah)?null:l.get(id),b=bh&&tombstones.has(id+':'+bh)?null:r.get(id),af=a?ah:null,bf=b?bh:null,before=base?.get(id)||null;
+      if(af===bf){if(a||b)entries.push(!b||a&&a.updatedAt>=b.updatedAt?a:b);continue}
+      if(!a||!b){entries.push(a||b);continue}
+      if(before&&af===before){entries.push(b);continue}
+      if(before&&bf===before){entries.push(a);continue}
+      // Both changed or have no common ancestor; keep local and remote separately.
+      entries.push(a);
+      // A previous conflict copy with identical content can be reused instead of duplicating it.
+      const copy=local.find(x=>x.id!==id&&ls.get(x.id)===bf&&x.id.startsWith('conflict47-'));
+      if(copy){remoteRemap.set(id,copy.id);conflicts++;continue}
+      let extra;do{extra='conflict47-'+newId()}while(ids.has(extra));ids.add(extra);
+      entries.push({...b,id:extra});remoteRemap.set(id,extra);conflicts++;
+    }
+    if(entries.length>limit)throw Error('La fusión supera el límite de '+limit+' registros. Los datos se conservan.');
+    return {entries,remoteRemap,conflicts,deleted:[...cleanTombstones47([...tombstones.values()]).values()]};
+  }
+  function mapPlannedJournal47(x,remap){
+    if(!x.sessionKey||!remap.size)return x;
+    try{const k=JSON.parse(x.sessionKey);if(Array.isArray(k)&&k[0]==='planned'&&remap.has(k[1]))return {...x,sessionKey:JSON.stringify(['planned',remap.get(k[1])])}}catch{}
+    return x;
+  }
+  function refList47(refs,records){
+    const used=new Set(records.flatMap(x=>x.photoIds));return [...used].map(k=>{const x=refs.get(k);if(!x)throw Error('Falta una referencia de Studio');return x}).sort((a,b)=>a.key.localeCompare(b.key));
+  }
+  async function canonicalStudio47(org,journal,photos,remoteRefs,base){
+    const byId=new Map(photos.map(x=>[String(x.id),x])),refs=new Map(base?.refs||[]),localIds=new Map();
+    for(const [k,v] of remoteRefs)refs.set(k,v);
+    async function keyFor(id){
+      if(localIds.has(id))return localIds.get(id);
+      const photo=byId.get(id);let key;
+      if(photo){key=await studioPhotoKey47(photo);const hint=refs.get(key);if(!hint)refs.set(key,{key,id,origin:photoOrigin(photo)})}
+      else if(studioRefPattern47.test(id)&&refs.has(id))key=id;
+      else if(base?.localIds.has(id)&&refs.has(base.localIds.get(id)))key=base.localIds.get(id);
+      else {key='fh47-missing-'+await studioHash47(id);refs.set(key,{key,id,origin:''})}
+      localIds.set(id,key);return key;
+    }
+    async function records(rows){const out=[];for(const x of rows)out.push({...x,photoIds:[...new Set(await Promise.all(x.photoIds.map(keyFor)))]});return out}
+    const outings=await records(org.checklists),notes=await records(journal);
+    return {outings,journal:notes,refs,localIds};
+  }
+  async function resolveStudio47(cloud,photos){
+    const byOrigin=new Map(),refs=cleanStudioRefs47(cloud.refs),ids=new Map(),localIds=new Map();let missing=0;
+    for(const x of photos){const origin=photoOrigin(x);if(!byOrigin.has(origin))byOrigin.set(origin,[]);byOrigin.get(origin).push(x)}
+    for(const [key,ref] of refs){
+      let id=key;
+      if(ref.origin){
+        const matches=[];for(const x of byOrigin.get(ref.origin)||[])if(await studioPhotoKey47(x)===key)matches.push(x);
+        const exact=matches.find(x=>String(x.id)===ref.id),match=exact||(matches.length===1?matches[0]:null);
+        if(match)id=String(match.id);
+      }
+      if(id===key)missing++;ids.set(key,id);localIds.set(id,key);
+    }
+    const records=rows=>rows.map(x=>({...x,photoIds:[...new Set(x.photoIds.map(id=>ids.get(id)||id))]}));
+    return {outings:records(cloud.outings),journal:records(cloud.journal),localIds,missing};
+  }
+  async function locateStudio47(){
+    const q="'"+driveFolder+"' in parents and name = '"+studioDriveName47+"' and trashed = false";
+    const result=await api('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&fields=nextPageToken,files(id,version,size)&pageSize=100');
+    if(result.nextPageToken||!Array.isArray(result.files)||result.files.length>1)throw Error('Hay varias copias principales de Studio. No se modificará ninguna.');
+    return result.files[0]||null;
+  }
+  async function readStudioRemote47(file){
+    if(Number(file.size)>studioDriveSize47)throw Error('La copia de Studio supera el tamaño permitido.');
+    const response=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'?alt=media',{headers:{Authorization:'Bearer '+token},cache:'no-store'});
+    if(response.status===401){token='';throw Error('Sesión de Drive caducada. Conecta de nuevo.')}
+    if(!response.ok)throw Error('No se pudo leer Studio de Drive ('+response.status+').');
+    const blob=await response.blob();if(blob.size>studioDriveSize47)throw Error('La copia de Studio supera el tamaño permitido.');
+    return cleanStudioCloud47(JSON.parse(await blob.text()));
+  }
+  async function writeStudioRemote47(payload,file,assertLocal){
+    const data=new Blob([JSON.stringify(payload)],{type:'application/json'});if(data.size>studioDriveSize47)throw Error('La copia de Studio es demasiado grande; conserva la copia integral.');
+    if(!sameRemote(await locateStudio47(),file))throw Error('Studio cambió en Drive. Se reintentará sin sobrescribir.');
+    if(file){
+      // An earlier complete version is retained even if another device changes the live file.
+      await api('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(file.id)+'/copy?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'mi-fotografia-studio-respaldo-'+new Date().toISOString().replace(/[:.]/g,'-')+'-'+Math.random().toString(36).slice(2,8)+'.json',parents:[driveFolder]})});
+      if(!sameRemote(await locateStudio47(),file))throw Error('Studio cambió durante el respaldo. Se reintentará.');
+    }
+    assertLocal();
+    const meta={name:studioDriveName47,mimeType:'application/json',...(!file?{parents:[driveFolder]}:{})},boundary='studio'+Date.now()+Math.random().toString(36).slice(2);
+    const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n',data,'\r\n--'+boundary+'--\r\n']);
+    const result=await api('https://www.googleapis.com/upload/drive/v3/files'+(file?'/'+encodeURIComponent(file.id):'')+'?uploadType=multipart&fields=id,version,size',{method:file?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});
+    if(!result.id||!result.version||(result.size!==undefined&&Number(result.size)!==data.size)||!sameRemote(await locateStudio47(),result))throw Error('No se pudo confirmar la copia de Studio. Los datos locales siguen guardados.');
+    return result;
+  }
+  const studioSnapshot47=()=>Object.fromEntries([organizationKey41,journalKey40,studioDriveBaseKey47].map(k=>[k,localStorage.getItem(k)]));
+  function writeStudioLocal47(before,values){
+    if(!sameValue(studioSnapshot47(),before))throw Error('Cambios locales durante la sincronización. Se reintentará.');
+    const written=[];
+    try{for(const [k,v] of Object.entries(values))if(before[k]!==v){localStorage.setItem(k,v);written.push(k)}}
+    catch(e){let restored=true;for(const k of written.reverse())try{if(before[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch{restored=false}throw Error(restored?'No hay espacio o permiso. Se mantienen los datos anteriores.':'No se completó el guardado local. Conserva la copia de Drive y comprueba los datos.')}
+  }
+
+  const studioDriveEnabled47=()=>localStorage.getItem(studioDriveAutoKey47)==='1';
+  const studioDriveSection47=el('section','fhProSection'),studioDriveStatus47=el('p'),studioDriveAuto47=el('input');studioDriveAuto47.type='checkbox';studioDriveAuto47.checked=studioDriveEnabled47();studioDriveStatus47.setAttribute('role','status');
+  const studioDriveLabel47=el('label','fh41ChecklistRow');studioDriveLabel47.append(studioDriveAuto47,el('span','','Sincronizar automáticamente salidas y diario'));
+  let studioDrivePending47=false,studioDriveRetry47=0,studioDriveLast47=null;
+  const studioDriveButton47=action('Sincronizar salidas y diario ahora',()=>{
+    if(busy){studioDriveStatus47.textContent='Espera a que termine la operación en curso.';return}studioDriveRetry47=0;
+    if(!token||Date.now()>=driveExpiry){studioDrivePending47=true;studioDriveStatus47.textContent='Conecta con Google Drive para sincronizar.';connectDrive(false);return}
+    syncStudioDrive47(true);
+  });
+  studioDriveSection47.append(el('h3','','Studio en Google Drive'),studioDriveLabel47,studioDriveButton47,studioDriveStatus47,proNote('Incluye salidas guardadas, consulta, equipo preparado, fotos vinculadas y diario. Es una copia separada, sin duplicar imágenes. Activa esta opción también en el PC; utiliza la misma cuenta. Las dos versiones de cambios incompatibles se conservan. Las notas eliminadas se sincronizan entre dispositivos que ya compartían esa versión. Se sincroniza con la app abierta.'));
+  panel.append(studioDriveSection47);
+  studioDriveStatus47.textContent=studioDriveEnabled47()?'Automática activada · esperando conexión.':'Automática desactivada. Puedes sincronizar manualmente.';
+  studioDriveAuto47.onchange=()=>{
+    if(studioDriveAuto47.checked&&!confirm('¿Guardar y sincronizar las salidas y notas de tu diario en tu Google Drive privado? Las fotografías mantienen su copia independiente.')){studioDriveAuto47.checked=false;return}
+    localStorage.setItem(studioDriveAutoKey47,studioDriveAuto47.checked?'1':'0');studioDriveRetry47=0;
+    if(studioDriveAuto47.checked){autoCheck.checked=true;localStorage.setItem(driveAutoKey,'1');studioDriveButton47.onclick()}
+    else studioDriveStatus47.textContent='Automática desactivada. Los datos guardados se conservan.';
+  };
+  autoCheck.addEventListener('change',()=>{if(!autoCheck.checked){studioDriveAuto47.checked=false;localStorage.removeItem(studioDriveAutoKey47);studioDriveStatus47.textContent='Automática desactivada.'}});
+  $('driveDisconnect').addEventListener('click',()=>{if(!busy){studioDriveAuto47.checked=false;localStorage.removeItem(studioDriveAutoKey47);studioDrivePending47=false;studioDriveLast47=null;studioDriveStatus47.textContent='Desconectado. Copias locales conservadas.'}});
+  async function syncStudioDrive47(manual=false){
+    if(!manual&&!studioDriveEnabled47())return;
+    if(!manual&&Date.now()<studioDriveRetry47)return;
+    const unavailable=()=>busy||!driveDbReady||!token||Date.now()>=driveExpiry||!navigator.onLine||$('editor').open||queue.length||checkDraft44||journalDirty||document.querySelector('dialog[open]');
+    if(unavailable()||(!manual&&document.hidden)){if(manual)studioDriveStatus47.textContent='Cierra las fichas y guarda o cancela los borradores antes de sincronizar.';return}
+    busy=true;const controls=[$('driveConnect'),$('driveSync'),$('driveDisconnect'),autoCheck,mergeCheck,studioDriveAuto47,studioDriveButton47],prior=controls.map(n=>n.disabled);controls.forEach(n=>n.disabled=true);
+    let wrote=false;
+    try{
+      const before=studioSnapshot47(),org=readOrganization41(),journal=readJournal40(),photos=all.slice(),generation=driveGeneration;
+      const assertLocal=()=>{if(!sameValue(studioSnapshot47(),before)||generation!==driveGeneration||!sameRows(photos,all)||checkDraft44||journalDirty||$('editor').open||queue.length||document.querySelector('dialog[open]'))throw Error('La app cambió durante la sincronización; se reintentará sin reemplazar los datos locales.')};
+      studioDriveStatus47.textContent='Comprobando salidas y diario en Drive…';
+      const file=await locateStudio47();
+      // Skip expensive hashes and file downloads when both local and cloud versions are unchanged.
+      if(studioDriveLast47&&sameRemote(studioDriveLast47.file,file)&&sameValue(studioDriveLast47.raw,before)&&sameRows(studioDriveLast47.photos,photos)){studioDriveStatus47.textContent=studioDriveLast47.message;return}
+      const remote=file?await readStudioRemote47(file):cleanStudioCloud47({format:'mi-fotografia-studio-drive-v1',outings:[],journal:[],refs:[]});
+      if(!sameRemote(await locateStudio47(),file))throw Error('Studio cambió en Drive durante la lectura; se reintentará.');
+      const base=readStudioBase47(file?.id),local=await canonicalStudio47(org,journal,photos,cleanStudioRefs47(remote.refs),base);
+      // A divergent revision (two devices writing concurrently) is not a common ancestor.
+      // Keep both contents rather than treating a competing update as a normal later edit.
+      const common=base&&base.revision&&(base.revision===remote.revision||remote.lineage.includes(base.revision))?base:null;
+      const outings=await mergeStudioRecords47(local.outings,remote.outings,common?.outings,outingLimit44,proId,remote.deletedOutings,base?.outings);
+      const notes=await mergeStudioRecords47(local.journal,remote.journal.map(x=>mapPlannedJournal47(x,outings.remoteRemap)),common?.journal,300,proId,remote.deletedJournal,base?.journal);
+      let cloud=cleanStudioCloud47({format:remote.format,outings:outings.entries,journal:notes.entries,refs:refList47(local.refs,[...outings.entries,...notes.entries]),deletedOutings:outings.deleted,deletedJournal:notes.deleted,revision:remote.revision,lineage:remote.lineage});
+      const resolved=await resolveStudio47(cloud,photos),nextOrg=cleanOrganization41({...org,checklists:resolved.outings,activeChecklistId:org.activeChecklistId}),nextJournal=journalEntries40(resolved.journal);
+      const conflicts=outings.conflicts+notes.conflicts;
+      if(conflicts&&manual&&!confirm('Hay '+conflicts+' registros con cambios incompatibles. Se conservarán ambas versiones, sin borrar fotografías. ¿Continuar?')){studioDriveStatus47.textContent='Sincronización cancelada. Datos conservados.';return}
+      const signatures={outings:[...await studioSignatures47(cloud.outings)],journal:[...await studioSignatures47(cloud.journal)]};
+      assertLocal();
+      const normalizeCloud=p=>({...p,outings:p.outings.slice().sort((a,b)=>a.id.localeCompare(b.id)),journal:p.journal.slice().sort((a,b)=>a.id.localeCompare(b.id))});
+      const changed=!file||!sameValue(normalizeCloud(cloud),normalizeCloud(remote));let saved=file;
+      if(changed){cloud=cleanStudioCloud47({...cloud,revision:proId(),lineage:[...new Set([...remote.lineage,remote.revision,base?.revision].filter(Boolean))].slice(-200)});studioDriveStatus47.textContent='Guardando Studio en Drive…';saved=await writeStudioRemote47(cloud,file,assertLocal);wrote=true}
+      if(!sameRemote(await locateStudio47(),saved))throw Error('Se detectaron cambios simultáneos en Drive. Vuelve a sincronizar.');
+      assertLocal();
+      const baseData={fileId:saved.id,revision:cloud.revision,...signatures,refs:cloud.refs,localIds:[...resolved.localIds]};
+      writeStudioLocal47(before,{[organizationKey41]:JSON.stringify(nextOrg),[journalKey40]:JSON.stringify(nextJournal),[studioDriveBaseKey47]:JSON.stringify(baseData)});
+      const message='Studio sincronizado · '+nextOrg.checklists.length+' salidas · '+nextJournal.length+' notas'+(conflicts?' · '+conflicts+' conflictos conservados por separado':'')+(resolved.missing?' · '+resolved.missing+' referencias esperando fotos disponibles':'')+' · '+new Date().toLocaleString('es-ES');
+      studioDriveLast47={file:saved,raw:studioSnapshot47(),photos:photos.slice(),message};studioDriveRetry47=0;studioDriveStatus47.textContent=message;
+      if(checklistModule.d.open&&!checkDraft44)refreshChecklist41();if(journalModule.d.open&&!journalDirty)refreshJournal40();if(sessions.d.open)refreshSessions38();
+    }catch(e){studioDriveRetry47=Date.now()+60000;studioDriveStatus47.textContent=(wrote?'Copia de Drive conservada; sincronización local pendiente. ':'Studio pendiente. Datos locales conservados. ')+e.message}
+    finally{busy=false;controls.forEach((n,i)=>n.disabled=prior[i])}
+  }
+  studioDriveAfter47=()=>{const manual=studioDrivePending47;studioDrivePending47=false;return syncStudioDrive47(manual)};
 
   // Check for new versions only while the app is in use, without forced reloads.
   const updateBox42=el('section','fhProSection'),updateText42=el('p');updateBox42.hidden=true;updateBox42.setAttribute('role','status');
