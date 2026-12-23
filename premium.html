@@ -973,6 +973,16 @@ body.fhDashboardEdition .fh499Reveal{width:min(94vw,760px);max-height:92dvh;over
 .fh499Compare button[aria-pressed=true]{border-color:var(--fhAccentLight,#e1c98e);color:var(--fhAccentLight,#e1c98e);box-shadow:inset 0 0 0 1px var(--fhAccentLight,#e1c98e)}
 .fh499Controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .fh499Controls[data-original="true"] input[type=range]{opacity:.66}
+
+.fhDrive505Dialog{width:min(720px,94vw);max-height:88dvh;overflow:auto;background:var(--fhSurface,#222429);color:var(--fhText,#eee);border:1px solid var(--fhEdge,#74777b);border-radius:16px;padding:14px}
+.fhDrive505Dialog::backdrop{background:#000b}
+.fhDrive505Conflict{padding:10px;margin:8px 0;border:1px solid var(--fhEdge,#555);border-radius:10px}
+.fhDrive505Conflict summary{cursor:pointer;line-height:1.4;padding:4px 0}
+.fhDrive505Pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.fhDrive505Side{min-width:0;display:grid;gap:6px;align-content:start;overflow-wrap:anywhere}
+.fhDrive505Side img{width:100%;height:auto;max-height:220px;object-fit:contain;background:#111;border-radius:6px}
+.fhDrive505Side small{color:inherit;opacity:.85}
+
 .fh502ViewNote{margin:8px 0;color:var(--fhAccentLight,#e1c98e);font-size:.92em;line-height:1.4}
 .fh499Slider{padding:10px;border:1px solid var(--fhEdge,#505155);border-radius:8px;display:grid;gap:4px;min-width:0;background:#0002}
 .fh499Slider>span{display:flex;justify-content:space-between;gap:4px;font-size:13px;align-items:center}
@@ -994,7 +1004,7 @@ body.fhDashboardEdition .fh499Reveal{width:min(94vw,760px);max-height:92dvh;over
 .fh501BatchPhoto input{width:20px;height:20px;accent-color:var(--fhAccentLight,#e1c98e)}
 .fh499Batch progress{width:100%;accent-color:var(--fhAccentLight,#e1c98e)}
 @media(max-width:420px){.fh501BatchGrid{grid-template-columns:1fr}.fh501BatchPhoto{grid-template-columns:24px 96px minmax(0,1fr)}.fh501BatchPhoto span{grid-column:auto}.fh501BatchPhoto img{height:80px}}
-</style><header id="fhHero"><svg viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="#d8aa70"><circle cx="250" cy="250" r="220" stroke-width="2"/><circle cx="250" cy="250" r="190" stroke-width="14" opacity=".25"/><circle cx="250" cy="250" r="145" stroke-width="2"/><circle cx="250" cy="250" r="85" stroke-width="2"/><path d="M250 105L335 250 250 395 165 250Z M105 250L250 165 395 250 250 335Z" stroke-width="2"/></g></svg><div class="fhBrand" aria-label="Fernando Huguet Photography"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M22 84Q14 84 14 75V34Q14 25 24 25H37Q44 15 50 15H70Q77 15 83 25H96Q106 25 106 35V49"/><circle cx="60" cy="54" r="23"/></g><text x="60" y="60" font-family="Georgia,serif" font-size="18" fill="currentColor" text-anchor="middle">FH</text></svg><span>FERNANDO HUGUET<small>PHOTOGRAPHY</small></span></div><small>PREMIUM EDITION · <span id="fhVersionNumber">5.0.4</span></small><h1>Mi Fotografía</h1><p class="author">Por Fernando Huguet</p><p class="intro">Una mirada a través de la luz, el color y los filtros.</p><p>Xiaomi 17 Ultra · Leica · K&amp;F Concept · 67 mm</p><div id="fhHeroCount" aria-live="polite">0 fotografías · 0 álbumes</div><a href="#coleccion">Explorar mi galería ↓</a><div class="tools"><button id="coverAdd">Cambiar foto de portada</button><button id="coverRemove">Quitar foto</button><input hidden type="file" id="coverFile" accept="image/*"></div></header><main id="coleccion"><h2>Mi colección de fotografías</h2><p class="premium-note">Google Drive utiliza una copia independiente de Premium. Usa Fusionar y sincronizar para conservar las fotografías de todos tus dispositivos.</p><div class="tools"><select id="category"></select><button id="add">+ Añadir fotografías</button><button id="backup">Guardar copia</button><button id="stats">Estadísticas</button><button id="compare">Comparar fotos</button><button id="simulate">Simular filtros</button><button id="slides">Presentación</button><button id="photoPlaces">Lugares</button><button id="exportFolders">Exportar portafolio</button><button id="restore">Importar copia</button><input hidden type="file" id="photos" multiple accept="image/*"><button id="addOriginal" type="button">Importar archivo original</button><input hidden type="file" id="originalFiles" multiple><input hidden type="file" id="json" accept=".json"></div><details class="search"><summary>Buscar fotografías</summary><div class="searchgrid"><label>Buscar texto<input id="q" placeholder="Madrid, Navidad..."></label><label>Año<select id="year"><option value="">Todos</option></select></label><label>Mes<select id="month"><option value="">Todos</option></select></label><label>Desde<input id="from" type="date"></label><label>Hasta<input id="to" type="date"></label><label>Lugar<input id="place" placeholder="Retiro"></label><label>Favoritas<select id="favoriteSearch"><option value="">Todas</option><option value="yes">Solo favoritas</option></select></label><label>Categoría temática<select id="themeSearch"><option value="">Todas</option><option value="Naturaleza">Naturaleza</option><option value="Retrato">Retrato</option><option value="Foto urbana">Foto urbana</option><option value="Moto">Moto</option><option value="MTB">MTB</option><option value="Astrofotografía">Astrofotografía</option><option value="Nocturna">Nocturna</option><option value="Deportes">Deportes</option><option value="Viajes">Viajes</option><option value="IA">IA</option><option value="Momentos">Momentos</option></select></label><label>Evento<input id="event" placeholder="Navidad"></label><label>Color de fotografía<select id="colorSearch"><option value="">Todas</option><option value="bw">Blanco y negro</option><option value="color">En color</option></select></label></div><button id="clearSearch">Limpiar búsqueda</button></details><nav id="nav"></nav><p id="status"></p><div class="tools"><button id="premiumMosaic">▦ Mosaico</button><button id="premiumSingle">▣ Foto individual</button></div><section id="premiumGrid"></section><section id="gallery" hidden></section></main><dialog id="viewer"><div class="viewer-tools"><button id="vfit">Llenar pantalla</button><button id="vfull">Pantalla completa</button><button id="vclose">Cerrar ×</button></div><img id="large" alt="Fotografía ampliada"><div class="pager"><button id="vprev" aria-label="Fotografía anterior">← Anterior</button><span id="vcount"></span><button id="vnext" aria-label="Fotografía siguiente">Siguiente →</button></div></dialog><dialog id="editor"><h2>Ficha fotográfica</h2><img id="preview" alt="Vista previa"><p id="progress"></p><form id="editForm"><label>Título<input name="name" required></label><label>Filtro<select name="cat" id="editCat"></select></label><p>Lectura de los metadatos de la fotografía original. El filtro se asigna según la categoría seleccionada.</p><label>Apertura<input name="aperture" placeholder="f/1.67"></label><label>ISO<input name="iso" placeholder="100" inputmode="numeric"></label><label>Exposición<input name="exposure" placeholder="1/250 s o 4 s"></label><label>Distancia focal<input name="focal" placeholder="23 mm"></label><label>Balance de blancos<input name="wb" placeholder="4000 K"></label><label>Fecha<input name="date" type="date"></label><label>Hora<input name="time" type="time" step="1"></label><label>Cámara<input name="camera"></label><label>Compensación EV<input name="ev"></label><label>Ubicación (localidad)<input name="location" list="fhLocalities" placeholder="Escribe una localidad"></label><datalist id="fhLocalities"></datalist><label>Coordenadas GPS de la toma<input name="gpsCoordinates" placeholder="Sin GPS registrado" readonly></label><p id="fhLocationHint" role="status"></p><label id="fhBatchLocation" hidden><input type="checkbox" id="fhReuseLocation"> Usar esta localidad en las siguientes fotos de esta importación si no tienen ubicación</label><button type="button" id="exifDiagnostic">Diagnóstico EXIF</button><pre id="exifReport" hidden style="white-space:pre-wrap;font-size:13px"></pre><label>Categoría temática<select name="theme"><option value="">Sin categoría</option><option value="Naturaleza">Naturaleza</option><option value="Retrato">Retrato</option><option value="Foto urbana">Foto urbana</option><option value="Moto">Moto</option><option value="MTB">MTB</option><option value="Astrofotografía">Astrofotografía</option><option value="Nocturna">Nocturna</option><option value="Deportes">Deportes</option><option value="Viajes">Viajes</option><option value="IA">IA</option><option value="Momentos">Momentos</option></select></label><label>Evento<input name="event" placeholder="Ej. Navidad 2026"></label><label>Color de fotografía<select name="photoColor"><option value="">Detectar automáticamente</option><option value="bw">Blanco y negro</option><option value="color">En color</option></select></label><label>Observaciones<textarea name="notes"></textarea></label><div class="tools"><button type="submit">Guardar ficha</button><button type="button" id="cancelEdit">Cancelar</button></div></form></dialog><script>
+</style><header id="fhHero"><svg viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="#d8aa70"><circle cx="250" cy="250" r="220" stroke-width="2"/><circle cx="250" cy="250" r="190" stroke-width="14" opacity=".25"/><circle cx="250" cy="250" r="145" stroke-width="2"/><circle cx="250" cy="250" r="85" stroke-width="2"/><path d="M250 105L335 250 250 395 165 250Z M105 250L250 165 395 250 250 335Z" stroke-width="2"/></g></svg><div class="fhBrand" aria-label="Fernando Huguet Photography"><svg viewBox="0 0 120 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M22 84Q14 84 14 75V34Q14 25 24 25H37Q44 15 50 15H70Q77 15 83 25H96Q106 25 106 35V49"/><circle cx="60" cy="54" r="23"/></g><text x="60" y="60" font-family="Georgia,serif" font-size="18" fill="currentColor" text-anchor="middle">FH</text></svg><span>FERNANDO HUGUET<small>PHOTOGRAPHY</small></span></div><small>PREMIUM EDITION · <span id="fhVersionNumber">5.0.5</span></small><h1>Mi Fotografía</h1><p class="author">Por Fernando Huguet</p><p class="intro">Una mirada a través de la luz, el color y los filtros.</p><p>Xiaomi 17 Ultra · Leica · K&amp;F Concept · 67 mm</p><div id="fhHeroCount" aria-live="polite">0 fotografías · 0 álbumes</div><a href="#coleccion">Explorar mi galería ↓</a><div class="tools"><button id="coverAdd">Cambiar foto de portada</button><button id="coverRemove">Quitar foto</button><input hidden type="file" id="coverFile" accept="image/*"></div></header><main id="coleccion"><h2>Mi colección de fotografías</h2><p class="premium-note">Google Drive utiliza una copia independiente de Premium. Usa Fusionar y sincronizar para conservar las fotografías de todos tus dispositivos.</p><div class="tools"><select id="category"></select><button id="add">+ Añadir fotografías</button><button id="backup">Guardar copia</button><button id="stats">Estadísticas</button><button id="compare">Comparar fotos</button><button id="simulate">Simular filtros</button><button id="slides">Presentación</button><button id="photoPlaces">Lugares</button><button id="exportFolders">Exportar portafolio</button><button id="restore">Importar copia</button><input hidden type="file" id="photos" multiple accept="image/*"><button id="addOriginal" type="button">Importar archivo original</button><input hidden type="file" id="originalFiles" multiple><input hidden type="file" id="json" accept=".json"></div><details class="search"><summary>Buscar fotografías</summary><div class="searchgrid"><label>Buscar texto<input id="q" placeholder="Madrid, Navidad..."></label><label>Año<select id="year"><option value="">Todos</option></select></label><label>Mes<select id="month"><option value="">Todos</option></select></label><label>Desde<input id="from" type="date"></label><label>Hasta<input id="to" type="date"></label><label>Lugar<input id="place" placeholder="Retiro"></label><label>Favoritas<select id="favoriteSearch"><option value="">Todas</option><option value="yes">Solo favoritas</option></select></label><label>Categoría temática<select id="themeSearch"><option value="">Todas</option><option value="Naturaleza">Naturaleza</option><option value="Retrato">Retrato</option><option value="Foto urbana">Foto urbana</option><option value="Moto">Moto</option><option value="MTB">MTB</option><option value="Astrofotografía">Astrofotografía</option><option value="Nocturna">Nocturna</option><option value="Deportes">Deportes</option><option value="Viajes">Viajes</option><option value="IA">IA</option><option value="Momentos">Momentos</option></select></label><label>Evento<input id="event" placeholder="Navidad"></label><label>Color de fotografía<select id="colorSearch"><option value="">Todas</option><option value="bw">Blanco y negro</option><option value="color">En color</option></select></label></div><button id="clearSearch">Limpiar búsqueda</button></details><nav id="nav"></nav><p id="status"></p><div class="tools"><button id="premiumMosaic">▦ Mosaico</button><button id="premiumSingle">▣ Foto individual</button></div><section id="premiumGrid"></section><section id="gallery" hidden></section></main><dialog id="viewer"><div class="viewer-tools"><button id="vfit">Llenar pantalla</button><button id="vfull">Pantalla completa</button><button id="vclose">Cerrar ×</button></div><img id="large" alt="Fotografía ampliada"><div class="pager"><button id="vprev" aria-label="Fotografía anterior">← Anterior</button><span id="vcount"></span><button id="vnext" aria-label="Fotografía siguiente">Siguiente →</button></div></dialog><dialog id="editor"><h2>Ficha fotográfica</h2><img id="preview" alt="Vista previa"><p id="progress"></p><form id="editForm"><label>Título<input name="name" required></label><label>Filtro<select name="cat" id="editCat"></select></label><p>Lectura de los metadatos de la fotografía original. El filtro se asigna según la categoría seleccionada.</p><label>Apertura<input name="aperture" placeholder="f/1.67"></label><label>ISO<input name="iso" placeholder="100" inputmode="numeric"></label><label>Exposición<input name="exposure" placeholder="1/250 s o 4 s"></label><label>Distancia focal<input name="focal" placeholder="23 mm"></label><label>Balance de blancos<input name="wb" placeholder="4000 K"></label><label>Fecha<input name="date" type="date"></label><label>Hora<input name="time" type="time" step="1"></label><label>Cámara<input name="camera"></label><label>Compensación EV<input name="ev"></label><label>Ubicación (localidad)<input name="location" list="fhLocalities" placeholder="Escribe una localidad"></label><datalist id="fhLocalities"></datalist><label>Coordenadas GPS de la toma<input name="gpsCoordinates" placeholder="Sin GPS registrado" readonly></label><p id="fhLocationHint" role="status"></p><label id="fhBatchLocation" hidden><input type="checkbox" id="fhReuseLocation"> Usar esta localidad en las siguientes fotos de esta importación si no tienen ubicación</label><button type="button" id="exifDiagnostic">Diagnóstico EXIF</button><pre id="exifReport" hidden style="white-space:pre-wrap;font-size:13px"></pre><label>Categoría temática<select name="theme"><option value="">Sin categoría</option><option value="Naturaleza">Naturaleza</option><option value="Retrato">Retrato</option><option value="Foto urbana">Foto urbana</option><option value="Moto">Moto</option><option value="MTB">MTB</option><option value="Astrofotografía">Astrofotografía</option><option value="Nocturna">Nocturna</option><option value="Deportes">Deportes</option><option value="Viajes">Viajes</option><option value="IA">IA</option><option value="Momentos">Momentos</option></select></label><label>Evento<input name="event" placeholder="Ej. Navidad 2026"></label><label>Color de fotografía<select name="photoColor"><option value="">Detectar automáticamente</option><option value="bw">Blanco y negro</option><option value="color">En color</option></select></label><label>Observaciones<textarea name="notes"></textarea></label><div class="tools"><button type="submit">Guardar ficha</button><button type="button" id="cancelEdit">Cancelar</button></div></form></dialog><script>
 const cats=['Sin filtro','CPL polarizador','ND2-32 variable + CPL','ND64','ND1000','Black Mist 1/8','Black Mist 1/4','Shimmer Diffusion 1','Star variable 4-8 puntas','Natural Night'];let all=[],current='Todas',db,cover='',queue=[],editing=null;const $=id=>document.getElementById(id);for(const c of cats){let o=document.createElement('option');o.textContent=c;$('category').append(o);$('editCat').append(o.cloneNode(true))}const searchIds=['favoriteSearch','q','year','month','from','to','place','event','colorSearch','themeSearch'];const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const colorCache=new WeakMap();
 function photoColor(x){
  if(x.photoColor==='bw'||x.photoColor==='color')return x.photoColor;
@@ -1201,6 +1211,42 @@ function mergeDrive(local,remote,rows){
   }
   return {payload:{version:2,photos,cover},insert,conflicts};
 }
+
+/* 5.0.5 · Non-destructive partial synchronization. Shared origins with different
+   records, exact image matches under different identities, and trash references
+   remain pending. The two existing collections and their covers are never replaced. */
+function driveNewPlan505(local,remote,rows){
+  const group=(xs,key)=>{const m=new Map();for(const x of xs){const k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m};
+  const lm=group(local.photos,photoOrigin),rm=group(remote.photos,photoOrigin);
+  const localRows=rows.filter(x=>x.id!=='__cover__'),trashRows=localRows.filter(x=>x.trashedAt);
+  const localIds=group(localRows,x=>x.id),remoteIds=group(remote.photos,x=>x.id);
+  const localImages=group(localRows,x=>x.data),remoteImages=group(remote.photos,x=>x.data);
+  const trashOrigins=group(trashRows,photoOrigin);
+  const down=[],up=[],pending=[],seenPending=new Set();
+  const flag=(kind,l,r,key)=>{if(seenPending.has(key))return;seenPending.add(key);pending.push({kind,local:l,remote:r})};
+  const sameSet=(a,b)=>{if(a.length!==b.length)return false;const left=b.slice();for(const x of a){const i=left.findIndex(y=>samePhoto(x,y));if(i<0)return false;left.splice(i,1)}return true};
+  for(const [origin,l] of lm){const r=rm.get(origin);if(r&&!sameSet(l,r))flag('Mismo origen · fichas distintas',l,r,'origin:'+origin)}
+  const dataDupLocal=group(local.photos,x=>x.data),dataDupRemote=group(remote.photos,x=>x.data);
+  for(const [origin,l] of lm){
+    if(rm.has(origin))continue;
+    const matches=[...new Set(l.flatMap(x=>[...(remoteIds.get(x.id)||[]),...(remoteImages.get(x.data)||[])]))];
+    if(matches.length){flag('Coincide la imagen o el identificador con Drive',l,matches,'local:'+origin);continue}
+    if(l.length!==1||dataDupLocal.get(l[0].data)?.length>1){flag('Varias versiones locales · revisar',l,[],'local:'+origin);continue}
+    up.push(l[0])
+  }
+  for(const [origin,r] of rm){
+    if(lm.has(origin))continue;
+    const matches=[...new Set([...(trashOrigins.get(origin)||[]),...r.flatMap(x=>[...(localIds.get(x.id)||[]),...(localImages.get(x.data)||[])])])];
+    if(matches.length){flag(matches.some(x=>x.trashedAt)?'Coincidencia con la papelera local · no se recupera':'Coincide la imagen o el identificador con este dispositivo',matches,r,'remote:'+origin);continue}
+    if(r.length!==1||dataDupRemote.get(r[0].data)?.length>1){flag('Varias versiones en Drive · revisar',[],r,'remote:'+origin);continue}
+    down.push(r[0])
+  }
+  // Existing shared origin can also have a trashed version in this device;
+  // no new data is imported for any shared origin regardless of this condition.
+  const coverDifferent=local.cover!==remote.cover;
+  return {up,down,pending,coverDifferent,localPayload:{version:2,photos:[...local.photos,...down],cover:local.cover},remotePayload:{version:2,photos:[...remote.photos,...up],cover:remote.cover}};
+}
+
 /* Only append distinct origins automatically. Conflicts always require manual review. */
 function autoMergeProblem(local,remote,rows){
   if(local.cover&&remote.cover&&local.cover!==remote.cover)return 'Portadas diferentes';
@@ -2290,6 +2336,105 @@ const signatureRender=render;render=function(){signatureRender();const article=$
     }catch(e){remoteCheck=null;cloudSnapshot=null;remoteMessage='No se pudo comprobar: '+e.message+'. No se ha cambiado ninguna fotografía.'}
     finally{securityChecking=false;busy=false;controls.forEach((n,i)=>n.disabled=prior[i]);refreshSecurity()}
   }
+
+  /* 5.0.5 · Drive Sync Pro. Review in memory, then append only safe new records. */
+  const drivePro505Section=proSection(security.body,'Drive Sync Pro');
+  const drivePro505Open=action('Revisar y sincronizar solo fotos nuevas',openDrivePro505);
+  drivePro505Section.append(drivePro505Open,proNote('Compara las dos colecciones y añade solo fotos sin coincidencias ni conflictos. Las fichas diferentes, portadas y papelera se conservan; puedes revisarlas antes de cualquier fusión completa.'));
+  const drivePro505Dialog=el('dialog','fhDrive505Dialog');drivePro505Dialog.setAttribute('aria-label','Drive Sync Pro');
+  const drivePro505Head=el('div','fh499Head'),drivePro505Close=action('Cerrar',()=>{if(!drivePro505Running)drivePro505Dialog.close()});
+  drivePro505Head.append(el('h2','','Drive Sync Pro'),drivePro505Close);
+  const drivePro505Status=el('p','fh499Status'),drivePro505Overview=el('div'),drivePro505Conflicts=el('div'),drivePro505More=action('Ver más diferencias',()=>{drivePro505Limit+=8;drawDrivePro505()}),drivePro505Review=action('Comprobar de nuevo',inspectDrivePro505),drivePro505Apply=action('Sincronizar solo fotos nuevas',applyDrivePro505);
+  drivePro505Status.setAttribute('role','status');
+  drivePro505Dialog.append(drivePro505Head,drivePro505Status,drivePro505Overview,drivePro505Conflicts,drivePro505More,proActions(drivePro505Review,drivePro505Apply));
+  document.body.append(drivePro505Dialog);
+  let drivePro505Snapshot=null,drivePro505Running=false,drivePro505Limit=8;
+  function drivePro505Controls(running){
+    drivePro505Running=running;drivePro505Close.disabled=drivePro505Review.disabled=running;drivePro505More.disabled=running;
+    drivePro505Apply.disabled=running||!drivePro505Snapshot||!(drivePro505Snapshot.plan.up.length+drivePro505Snapshot.plan.down.length);
+  }
+  function drivePro505Preview(rows,label){
+    const col=el('div','fhDrive505Side');col.append(el('strong','',label+' · '+rows.length));
+    if(!rows.length){col.append(el('small','','Sin ficha'));return col}
+    for(const x of rows.slice(0,3)){
+      const img=el('img');img.src=x.data;img.alt=x.name||'Fotografía';img.loading='lazy';
+      col.append(img,el('small','',[x.name||'Fotografía',x.date,x.cat,x.location,x.trashedAt?'En papelera':''].filter(Boolean).join(' · ')))
+    }
+    if(rows.length>3)col.append(el('small','','+'+(rows.length-3)+' versiones'));
+    return col
+  }
+  function drawDrivePro505(){
+    drivePro505Overview.replaceChildren();drivePro505Conflicts.replaceChildren();
+    const snap=drivePro505Snapshot;drivePro505More.hidden=true;if(!snap){drivePro505Controls(drivePro505Running);return}
+    const p=snap.plan,m=proMetrics(['En este dispositivo','En Drive','Nuevas para subir','Nuevas para descargar','Revisiones pendientes']);
+    m.set([snap.local.photos.length,snap.remote.photos.length,p.up.length,p.down.length,p.pending.length+(p.coverDifferent?1:0)]);
+    drivePro505Overview.append(m.box,proNote('Después de sincronizar: '+p.localPayload.photos.length+' fotos aquí y '+p.remotePayload.photos.length+' en Drive. No se cambiarán las fichas existentes ni la portada de ninguno.'));
+    if(p.coverDifferent){
+      const cover=el('details','fhDrive505Conflict');cover.append(el('summary','','Portadas distintas · se conservan ambas'),el('p','','Cada dispositivo conserva su portada; la copia de Drive conserva la suya.'));
+      const pair=el('div','fhDrive505Pair');pair.append(drivePro505Preview(snap.local.cover?[{data:snap.local.cover,name:'Portada local'}]:[],'Este dispositivo'),drivePro505Preview(snap.remote.cover?[{data:snap.remote.cover,name:'Portada de Drive'}]:[],'Drive'));cover.append(pair);drivePro505Conflicts.append(cover)
+    }
+    for(const item of p.pending.slice(0,drivePro505Limit)){
+      const card=el('details','fhDrive505Conflict'),pair=el('div','fhDrive505Pair'),label=[...new Set([...item.local,...item.remote].map(x=>x.name).filter(Boolean))].slice(0,2).join(' / ');
+      card.append(el('summary','',item.kind+(label?' · '+label:'')));
+      if(item.local.some(x=>item.remote.some(y=>x.data===y.data)))card.append(el('small','','Hay una imagen idéntica con ficha o identificador diferente. No se creará otra copia.'));
+      pair.append(drivePro505Preview(item.local,'Este dispositivo'),drivePro505Preview(item.remote,'Drive'));card.append(pair);drivePro505Conflicts.append(card);
+    }
+    drivePro505More.hidden=p.pending.length<=drivePro505Limit;
+    drivePro505Controls(drivePro505Running)
+  }
+  function openDrivePro505(){
+    if(drivePro505Running||busy||drivePending){alert('Espera a que termine la operación de Drive.');return}
+    if(!drivePro505Dialog.open)drivePro505Dialog.showModal();inspectDrivePro505()
+  }
+  function drivePro505Lock(){
+    const nodes=['driveConnect','driveSync','driveDisconnect'].map(id=>$(id));nodes.push(autoCheck,mergeCheck);const prior=nodes.map(n=>n.disabled);nodes.forEach(n=>n.disabled=true);busy=true;drivePro505Controls(true);
+    return ()=>{busy=false;nodes.forEach((n,i)=>n.disabled=prior[i]);drivePro505Controls(false);refreshSecurity()}
+  }
+  async function inspectDrivePro505(){
+    if(drivePro505Running||busy||drivePending)return;
+    drivePro505Snapshot=null;drivePro505Limit=8;drawDrivePro505();
+    if(!token||Date.now()>=driveExpiry){drivePro505Status.textContent='Cierra esta ventana y conecta Google Drive en el centro de seguridad.';return}
+    if(!driveDbReady||!db||$('editor').open||queue.length){drivePro505Status.textContent='Espera a que cargue la galería y cierra las ediciones pendientes.';return}
+    const unlock=drivePro505Lock(),g=driveGeneration;
+    try{
+      drivePro505Status.textContent='Leyendo las dos colecciones. No cierres la aplicación…';
+      const remoteFile=await locate();if(!remoteFile)throw Error('No existe una copia principal en Drive. Crea la primera con Fusionar y sincronizar.');
+      const remote=await readRemote(remoteFile),rows=await readLocalRows(),local=validateDrive(localPayload(rows));
+      if(g!==driveGeneration||!sameRemote(await locate(),remoteFile)||!localUiMatches(rows))throw Error('Las colecciones cambiaron durante la lectura. Comprueba de nuevo.');
+      const plan=driveNewPlan505(local,remote,rows);
+      drivePro505Snapshot={g,remoteFile,remote,rows,local,plan};
+      remoteCheck={generation:g,count:remote.photos.length,at:Date.now()};rememberCloud(local,remote);
+      drivePro505Status.textContent=plan.up.length+plan.down.length?'Revisión lista. Puedes sincronizar las nuevas sin tocar las diferencias.':'No hay fotografías nuevas sin conflicto para sincronizar. Revisa las diferencias pendientes.';
+      drawDrivePro505()
+    }catch(e){drivePro505Status.textContent=e.message+' No se ha modificado ninguna fotografía.'}
+    finally{unlock()}
+  }
+  async function applyDrivePro505(){
+    const snap=drivePro505Snapshot;if(!snap||drivePro505Running||busy||drivePending)return;
+    const p=snap.plan;if(!p.up.length&&!p.down.length)return;
+    if(!confirm('¿Sincronizar '+p.up.length+' fotos nuevas hacia Drive y '+p.down.length+' hacia este dispositivo? Se conservará un respaldo de Drive antes de subir. Las fichas conflictivas, las portadas y la papelera no se modificarán. ¿Continuar?'))return;
+    const unlock=drivePro505Lock();let wrote=false;
+    try{
+      if(!token||Date.now()>=driveExpiry||snap.g!==driveGeneration||!driveDbReady||!localUiMatches(snap.rows)||!sameRows(snap.rows,await readLocalRows())||!sameRemote(await locate(),snap.remoteFile))throw Error('Las colecciones o la conexión cambiaron. Comprueba de nuevo.');
+      let remoteFile=snap.remoteFile;
+      if(p.up.length){drivePro505Status.textContent='Guardando las fotos nuevas en Drive. No cierres la aplicación…';remoteFile=await uploadMerged(p.remotePayload,remoteFile);wrote=true}
+      if(!sameRemote(await locate(),remoteFile))throw Error('Drive cambió durante la operación.');
+      if(p.down.length){drivePro505Status.textContent='Añadiendo fotografías nuevas a este dispositivo…';await installMerged({payload:p.localPayload,insert:p.down},snap.rows)}
+      const finalRows=await readLocalRows(),final=localPayload(finalRows);
+      if(!localUiMatches(finalRows)||!sameRows(final.photos,p.localPayload.photos)||final.cover!==p.localPayload.cover)throw Error('La colección local cambió durante la operación.');
+      lastSync=null;autoBlocked=null;autoRetryAfter=0;
+      remoteCheck={generation:driveGeneration,count:p.remotePayload.photos.length,at:Date.now()};rememberCloud(final,p.remotePayload);
+      remoteMessage='Sincronización de nuevas: '+p.up.length+' subidas y '+p.down.length+' descargadas. Las diferencias no se modificaron.';
+      drivePro505Status.textContent=remoteMessage;ds(remoteMessage);drivePro505Snapshot={g:snap.g,remoteFile,local:final,remote:p.remotePayload,rows:finalRows,plan:driveNewPlan505(final,p.remotePayload,finalRows)};drawDrivePro505()
+    }catch(e){
+      drivePro505Snapshot=null;lastSync=null;autoBlocked=null;
+      remoteCheck=null;cloudSnapshot=null;
+      drivePro505Status.textContent=(wrote?'Las fotos subidas a Drive se conservan. ':'')+e.message+' Comprueba de nuevo antes de reintentar. No se han borrado fotos.';drawDrivePro505()
+    }finally{unlock()}
+  }
+  drivePro505Dialog.addEventListener('cancel',e=>{if(drivePro505Running)e.preventDefault()});
+  drivePro505Dialog.addEventListener('close',()=>{drivePro505Snapshot=null;drivePro505Overview.replaceChildren();drivePro505Conflicts.replaceChildren()});
+
   const driveStatusControl=security.body.querySelector('#driveStatus');
   if(window.MutationObserver&&driveStatusControl)new MutationObserver(()=>refreshSecurity()).observe(driveStatusControl,{childList:true,characterData:true,subtree:true});
   security.d.addEventListener('toggle',()=>{if(security.d.open)refreshSecurity()});
